@@ -15,3 +15,4 @@ Each note answers:
 - [01: Raw Layer](01-raw.md)
 - [02: Staging Layer](02-staging.md)
 - [03: Master Layer](03-master.md)
+- [04: Data Modeling](04-data-modeling.md)
