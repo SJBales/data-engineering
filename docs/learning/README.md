@@ -16,6 +16,8 @@ Each note answers:
 - [02: Staging Layer](02-staging.md)
 - [03: Master Layer](03-master.md)
 - [04: Data Modeling](04-data-modeling.md)
+- [05: Marts](05-marts.md)
+- [06: Orchestration](06-orchestration.md)
 
 # Decisions
 
