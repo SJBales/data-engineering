@@ -21,8 +21,8 @@ Each unit of work goes through: **understand → design → build → verify →
   - [x] B. Staging ([notes](learning/02-staging.md))
   - [x] C. Reference and master (entity resolution) ([notes](learning/03-master.md))
   - [x] D. The study hub and data modeling ← next
-  - [ ] E. Marts and probability of success
-  - [ ] F. Orchestration and operations
+  - [x] E. Marts and probability of success
+  - [x] F. Orchestration and operations
 - [ ] **Phase 1: Trustworthy foundation**: dedupe staging, stable sponsor IDs, re-runnable steps
   - Known issues: staging SQL reads every raw snapshot instead of the latest per `nct_id` (latent while there's one fetch run); `sponsor_xwalk.score` is never written; no refresh script for `staging.interventions`; `ingest` stores only the first page's URL
 - [ ] **Phase 2: Study layer**: phase, status, dates, indications, arms, links to sponsors and compounds; modality, target and population
