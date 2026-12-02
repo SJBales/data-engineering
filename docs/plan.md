@@ -20,7 +20,7 @@ Each unit of work goes through: **understand → design → build → verify →
   - [x] A. Raw layer ([notes](learning/01-raw.md))
   - [x] B. Staging ([notes](learning/02-staging.md))
   - [x] C. Reference and master (entity resolution) ([notes](learning/03-master.md))
-  - [ ] D. The study hub and data modeling ← next
+  - [x] D. The study hub and data modeling ← next
   - [ ] E. Marts and probability of success
   - [ ] F. Orchestration and operations
 - [ ] **Phase 1: Trustworthy foundation**: dedupe staging, stable sponsor IDs, re-runnable steps
