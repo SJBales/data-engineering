@@ -5,13 +5,13 @@ select nct_id,
        'lead' as role,
        raw_json #>> '{protocolSection,sponsorCollaboratorsModule,leadSponsor,name}'  as raw_name,
        raw_json #>> '{protocolSection,sponsorCollaboratorsModule,leadSponsor,class}' as sponsor_class
-from raw.raw_responses
+from raw.latest_responses
 union all
 select r.nct_id, 
        'collaborator' as role,
        c ->> 'name' as raw_name,
        c ->> 'class' as sponsor_class
-from raw.raw_responses r,
+from raw.latest_responses r,
      jsonb_array_elements(
        coalesce(r.raw_json #> '{protocolSection,sponsorCollaboratorsModule,collaborators}', '[]'::jsonb)
      ) c;

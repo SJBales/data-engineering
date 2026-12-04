@@ -9,7 +9,7 @@ select r.nct_id,
        d ->> 'type' as type,
        d ->> 'description' as drug_description,
        d -> 'otherNames' as other_info
-from raw.raw_responses r,
+from raw.latest_responses r,
      jsonb_array_elements(
        coalesce(r.raw_json #> '{protocolSection,armsInterventionsModule,interventions}', '[]'::jsonb)
      ) d;
