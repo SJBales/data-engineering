@@ -17,3 +17,11 @@
 1. When would you choose append-only storage over other types? The updside of append-only storage is creating immutable raw data, allowing for changing and re-running transformation logic. The downside of append-only is the volume of storage and its cost. Choose upsert storage when the cost of storing the data exceeds the value from retaining a history.
 
 2. What other considerations (i.e. cost, complexity, time, etc.) do organizations consider when choosing between options? (1) storage cost, mentioned above; (2) query complexity; (3) how long to retain the raw responses; (4) compliance requirements to see what actions where taken, changes made and by whom
+
+# Idempotency Patterns
+
+Standard patterns for ensuring idempotency:
+
+1. Replace --> empty the target and rebuild it in one transaction. Useful when the table is derived from upstream
+2. Upsert --> intsert new rows; if the key already exists, update or skip. Useful when rows accumulate over time and keys are reliable
+3. Create if not exists / create or replace --> make the definition safe to repeat; used for tables, views and schemas
