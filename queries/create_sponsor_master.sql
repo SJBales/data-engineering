@@ -1,12 +1,16 @@
-create schema if not exists master;
+/*
+Create the sponsor and sponsor_xwalk tables in the master layer
+*/
 
-create table master.sponsor (
+CREATE SCHEMA IF NOT EXISTS master;
+
+CREATE TABLE IF NOT EXISTS master.sponsor (
     sponsor_id bigint generated always as identity primary key,
     canonical_name text not null,
     class text
 );
 
-create table master.sponsor_xwalk (
+CREATE TABLE IF NOT EXISTS master.sponsor_xwalk (
     raw_name text primary key,
     sponsor_id    bigint not null references master.sponsor(sponsor_id),
     match_method  text not null,

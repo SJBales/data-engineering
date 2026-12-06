@@ -4,9 +4,9 @@ Creates:
   2. Raw response table if it does not exist
 */
 
-create schema if not exists raw;
+CREATE SCHEMA IF NOT EXISTS raw;
 
-create table raw.raw_responses(
+CREATE TABLE raw.raw_responses(
     nct_id       text        not null,
     raw_json     jsonb       not null,
     fetched_at   timestamptz not null,
