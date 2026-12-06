@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS staging.interventions (
     drug              text,
     type              text,
     drug_description  text,
-    other_info.       jsonb
+    other_info        jsonb
 );
 
 BEGIN;
