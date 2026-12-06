@@ -1,3 +1,7 @@
+/*
+Creates a view in raw of the latest API response per NCT
+*/
+
 -- Latest fetched version of each trial
 CREATE OR REPLACE VIEW raw.latest_responses AS
 
