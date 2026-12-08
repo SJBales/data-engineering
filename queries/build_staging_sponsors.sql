@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS staging.sponsors (
 -- truncate and fill from the latest response
 BEGIN;
 TRUNCATE staging.sponsors;
-INSERT INTO staging.sponsors
+INSERT INTO staging.sponsors (nct_id, role, raw_name, sponsor_class)
 SELECT nct_id, 
        'lead' as role,
        raw_json #>> '{protocolSection,sponsorCollaboratorsModule,leadSponsor,name}'  as raw_name,
