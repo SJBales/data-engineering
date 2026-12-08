@@ -34,7 +34,7 @@ from clinical_trials_pipeline.db import get_engine, run_sql_file
 
 CHEMBL_CACHE = OUTPUT_DIR / "chembl_synonyms.csv"
 WHO_INN = OUTPUT_DIR / "inn_names.csv"   # from clinical_trials_pipeline.inn
-UPDATE_SQL = QUERIES_DIR / "update_compound_master.sql"
+UPDATE_SQL = QUERIES_DIR / "build_compound_master.sql"
 
 CHEMBL_BASE = "https://www.ebi.ac.uk"
 CHEMBL_FILTERS = ["max_phase__gte=0.5", "molecule_synonyms__syn_type=INN"]
