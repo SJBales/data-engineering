@@ -6,7 +6,7 @@ Creates:
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
-CREATE TABLE raw.raw_responses(
+CREATE TABLE IF NOT EXISTS raw.raw_responses(
     nct_id       text        not null,
     raw_json     jsonb       not null,
     fetched_at   timestamptz not null,
