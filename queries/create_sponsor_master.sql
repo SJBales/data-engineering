@@ -1,5 +1,9 @@
 /*
-Create the sponsor and sponsor_xwalk tables in the master layer
+Creates the following tables in the master layer:
+- sponsor
+- sponsor_xwalk
+- sponsor_id_history
+- sponsor_review_pairs
 */
 
 CREATE SCHEMA IF NOT EXISTS master;
@@ -16,4 +20,23 @@ CREATE TABLE IF NOT EXISTS master.sponsor_xwalk (
     match_method  text not null,
     score         numeric,
     reviewed      boolean default false
+);
+
+CREATE TABLE IF NOT EXISTS master.sponsor_id_history (
+    date                 DATE NOT NULL,
+    original_sponsor_id  bigint NOT NULL PRIMARY KEY,
+    new_sponsor_id       bigint NOT NULL,
+    change_reason        text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS master.sponsor_review_pairs (
+    date_flagged_for_review   DATE NOT NULL DEFAULT current_date,
+    sponsor_name_1            text NOT NULL,
+    sponsor_name_2            text NOT NULL,
+    score                     NUMERIC NOT NULL,
+    decision                  text CHECK (decision in ('separate', 'merge')),
+    decision_date             DATE,
+    reason                    text,
+    PRIMARY KEY (sponsor_name_1, sponsor_name_2),
+    CHECK (sponsor_name_1 < sponsor_name_2)
 );
