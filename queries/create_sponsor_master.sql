@@ -23,14 +23,14 @@ CREATE TABLE IF NOT EXISTS master.sponsor_xwalk (
 );
 
 CREATE TABLE IF NOT EXISTS master.sponsor_id_history (
-    date                 DATE NOT NULL,
+    date                 DATE NOT NULL DEFAULT CURRENT_DATE,
     original_sponsor_id  bigint NOT NULL PRIMARY KEY,
     new_sponsor_id       bigint NOT NULL,
     change_reason        text NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS master.sponsor_review_pairs (
-    date_flagged_for_review   DATE NOT NULL DEFAULT current_date,
+    date_flagged_for_review   DATE NOT NULL DEFAULT CURRENT_DATE,
     sponsor_name_1            text NOT NULL,
     sponsor_name_2            text NOT NULL,
     score                     NUMERIC NOT NULL,
@@ -38,5 +38,5 @@ CREATE TABLE IF NOT EXISTS master.sponsor_review_pairs (
     decision_date             DATE,
     reason                    text,
     PRIMARY KEY (sponsor_name_1, sponsor_name_2),
-    CHECK (sponsor_name_1 < sponsor_name_2)
+    CHECK (sponsor_name_1 COLLATE "C" < sponsor_name_2 COLLATE "C")
 );
